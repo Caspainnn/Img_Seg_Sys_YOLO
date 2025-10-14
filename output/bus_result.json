@@ -1,0 +1,214 @@
+{
+  "image": "bus.jpg",
+  "image_size": {
+    "width": 810,
+    "height": 1080
+  },
+  "objects": [
+    {
+      "class": "person",
+      "confidence": 0.88,
+      "coordinates": {
+        "x1": 670,
+        "y1": 388,
+        "x2": 809,
+        "y2": 877
+      },
+      "center": {
+        "x": 739,
+        "y": 632
+      },
+      "size": {
+        "width": 139,
+        "height": 489
+      },
+      "bounding_box_area": 67971,
+      "real_mask_area": 7658,
+      "distance_to_edges": {
+        "left": 670,
+        "right": 1,
+        "top": 388,
+        "bottom": 203
+      },
+      "center_distance_to_edges": {
+        "left": 739,
+        "right": 71,
+        "top": 632,
+        "bottom": 448
+      }
+    },
+    {
+      "class": "person",
+      "confidence": 0.86,
+      "coordinates": {
+        "x1": 48,
+        "y1": 396,
+        "x2": 242,
+        "y2": 904
+      },
+      "center": {
+        "x": 145,
+        "y": 650
+      },
+      "size": {
+        "width": 194,
+        "height": 508
+      },
+      "bounding_box_area": 98552,
+      "real_mask_area": 17975,
+      "distance_to_edges": {
+        "left": 48,
+        "right": 568,
+        "top": 396,
+        "bottom": 176
+      },
+      "center_distance_to_edges": {
+        "left": 145,
+        "right": 665,
+        "top": 650,
+        "bottom": 430
+      }
+    },
+    {
+      "class": "person",
+      "confidence": 0.84,
+      "coordinates": {
+        "x1": 222,
+        "y1": 407,
+        "x2": 344,
+        "y2": 861
+      },
+      "center": {
+        "x": 283,
+        "y": 634
+      },
+      "size": {
+        "width": 122,
+        "height": 454
+      },
+      "bounding_box_area": 55388,
+      "real_mask_area": 12011,
+      "distance_to_edges": {
+        "left": 222,
+        "right": 466,
+        "top": 407,
+        "bottom": 219
+      },
+      "center_distance_to_edges": {
+        "left": 283,
+        "right": 527,
+        "top": 634,
+        "bottom": 446
+      }
+    },
+    {
+      "class": "bus",
+      "confidence": 0.84,
+      "coordinates": {
+        "x1": 2,
+        "y1": 227,
+        "x2": 800,
+        "y2": 722
+      },
+      "center": {
+        "x": 401,
+        "y": 474
+      },
+      "size": {
+        "width": 798,
+        "height": 495
+      },
+      "bounding_box_area": 395010,
+      "real_mask_area": 90849,
+      "distance_to_edges": {
+        "left": 2,
+        "right": 10,
+        "top": 227,
+        "bottom": 358
+      },
+      "center_distance_to_edges": {
+        "left": 401,
+        "right": 409,
+        "top": 474,
+        "bottom": 606
+      }
+    },
+    {
+      "class": "person",
+      "confidence": 0.41,
+      "coordinates": {
+        "x1": 0,
+        "y1": 551,
+        "x2": 77,
+        "y2": 875
+      },
+      "center": {
+        "x": 38,
+        "y": 713
+      },
+      "size": {
+        "width": 77,
+        "height": 324
+      },
+      "bounding_box_area": 24948,
+      "real_mask_area": 4333,
+      "distance_to_edges": {
+        "left": 0,
+        "right": 733,
+        "top": 551,
+        "bottom": 205
+      },
+      "center_distance_to_edges": {
+        "left": 38,
+        "right": 772,
+        "top": 713,
+        "bottom": 367
+      }
+    },
+    {
+      "class": "skateboard",
+      "confidence": 0.39,
+      "coordinates": {
+        "x1": 668,
+        "y1": 822,
+        "x2": 810,
+        "y2": 882
+      },
+      "center": {
+        "x": 739,
+        "y": 852
+      },
+      "size": {
+        "width": 142,
+        "height": 60
+      },
+      "bounding_box_area": 8520,
+      "real_mask_area": 846,
+      "distance_to_edges": {
+        "left": 668,
+        "right": 0,
+        "top": 822,
+        "bottom": 198
+      },
+      "center_distance_to_edges": {
+        "left": 739,
+        "right": 71,
+        "top": 852,
+        "bottom": 228
+      }
+    }
+  ],
+  "area_statistics": {
+    "average_real_area": 22278.67,
+    "max_real_area": 90849,
+    "min_real_area": 846,
+    "total_objects": 6,
+    "total_real_area": 133672
+  },
+  "distance_statistics": {
+    "average_distance": 393.29,
+    "max_distance": 852,
+    "min_distance": 0,
+    "total_measurements": 48
+  }
+}

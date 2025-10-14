@@ -1,0 +1,118 @@
+{
+  "image": "zidane.jpg",
+  "image_size": {
+    "width": 1280,
+    "height": 720
+  },
+  "objects": [
+    {
+      "class": "person",
+      "confidence": 0.86,
+      "coordinates": {
+        "x1": 136,
+        "y1": 201,
+        "x2": 1118,
+        "y2": 712
+      },
+      "center": {
+        "x": 627,
+        "y": 456
+      },
+      "size": {
+        "width": 982,
+        "height": 511
+      },
+      "bounding_box_area": 501802,
+      "real_mask_area": 57275,
+      "distance_to_edges": {
+        "left": 136,
+        "right": 162,
+        "top": 201,
+        "bottom": 8
+      },
+      "center_distance_to_edges": {
+        "left": 627,
+        "right": 653,
+        "top": 456,
+        "bottom": 264
+      }
+    },
+    {
+      "class": "person",
+      "confidence": 0.85,
+      "coordinates": {
+        "x1": 736,
+        "y1": 38,
+        "x2": 1146,
+        "y2": 709
+      },
+      "center": {
+        "x": 941,
+        "y": 373
+      },
+      "size": {
+        "width": 410,
+        "height": 671
+      },
+      "bounding_box_area": 275110,
+      "real_mask_area": 38664,
+      "distance_to_edges": {
+        "left": 736,
+        "right": 134,
+        "top": 38,
+        "bottom": 11
+      },
+      "center_distance_to_edges": {
+        "left": 941,
+        "right": 339,
+        "top": 373,
+        "bottom": 347
+      }
+    },
+    {
+      "class": "tie",
+      "confidence": 0.65,
+      "coordinates": {
+        "x1": 434,
+        "y1": 436,
+        "x2": 522,
+        "y2": 713
+      },
+      "center": {
+        "x": 478,
+        "y": 574
+      },
+      "size": {
+        "width": 88,
+        "height": 277
+      },
+      "bounding_box_area": 24376,
+      "real_mask_area": 2563,
+      "distance_to_edges": {
+        "left": 434,
+        "right": 758,
+        "top": 436,
+        "bottom": 7
+      },
+      "center_distance_to_edges": {
+        "left": 478,
+        "right": 802,
+        "top": 574,
+        "bottom": 146
+      }
+    }
+  ],
+  "area_statistics": {
+    "average_real_area": 32834.0,
+    "max_real_area": 57275,
+    "min_real_area": 2563,
+    "total_objects": 3,
+    "total_real_area": 98502
+  },
+  "distance_statistics": {
+    "average_distance": 377.54,
+    "max_distance": 941,
+    "min_distance": 7,
+    "total_measurements": 24
+  }
+}
