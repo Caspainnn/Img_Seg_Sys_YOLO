@@ -23,7 +23,7 @@
         "height": 489
       },
       "bounding_box_area": 67971,
-      "real_mask_area": 7658,
+      "real_mask_area": 7660,
       "distance_to_edges": {
         "left": 670,
         "right": 1,
@@ -55,7 +55,7 @@
         "height": 508
       },
       "bounding_box_area": 98552,
-      "real_mask_area": 17975,
+      "real_mask_area": 17974,
       "distance_to_edges": {
         "left": 48,
         "right": 568,
@@ -87,7 +87,7 @@
         "height": 454
       },
       "bounding_box_area": 55388,
-      "real_mask_area": 12011,
+      "real_mask_area": 12007,
       "distance_to_edges": {
         "left": 222,
         "right": 466,
@@ -119,7 +119,7 @@
         "height": 495
       },
       "bounding_box_area": 395010,
-      "real_mask_area": 90849,
+      "real_mask_area": 90838,
       "distance_to_edges": {
         "left": 2,
         "right": 10,
@@ -199,11 +199,11 @@
     }
   ],
   "area_statistics": {
-    "average_real_area": 22278.67,
-    "max_real_area": 90849,
+    "average_real_area": 22276.33,
+    "max_real_area": 90838,
     "min_real_area": 846,
     "total_objects": 6,
-    "total_real_area": 133672
+    "total_real_area": 133658
   },
   "distance_statistics": {
     "average_distance": 393.29,
