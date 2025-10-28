@@ -145,7 +145,7 @@ def compute_object_info(result, img):
 
     return objects_info, area_stats, distance_stats
 
-def draw_segmentation(result, img, output_dir, filename="output.jpg", alpha=0.4, show_edges=True):
+def draw_segmentation(result, img, output_dir, filename="output.jpg", alpha=0.4):
     """
     需求3: 分割结果可视化
     将图像分割的结果以可视化的方式展示给用户。可以通过在原始图像上

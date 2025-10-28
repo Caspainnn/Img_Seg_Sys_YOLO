@@ -1,3 +1,6 @@
+# streamlit run e:/Desktop/yolo/Img_Seg_Sys_YOLO/yolov8/new-yolov8/ultralytics-main/streamlit_app.py --server.port 8501 --server.headless true
+# http://localhost:8501/
+
 # streamlit_app.py
 import streamlit as st
 import os
@@ -13,7 +16,7 @@ import sys
 from ultralytics import YOLO
 
 # 配置参数
-MODEL_PATH = r"E:\.conda\envs\pytorch_new\企业实训\Img_Seg_Sys_YOLO\yolov8\yolov8_pt\yolov8n-seg.pt"
+MODEL_PATH = r"E:\Desktop\yolo\Img_Seg_Sys_YOLO\yolov8\yolov8_pt\yolov8n-seg.pt"
 
 # 导入 utils_seg 中的所有函数
 try:
@@ -22,7 +25,6 @@ try:
         compute_object_info,        # 需求4,5,7: 目标大小、面积、距离计算
         draw_segmentation,          # 需求3: 分割结果可视化
         draw_advanced_visualization,# 需求6: 边缘检测可视化
-        secondary_marking,          # 需求8: 二次标记
         save_json,                  # 数据保存
         generate_comprehensive_report  # 综合报告
     )
@@ -71,23 +73,22 @@ with st.sidebar:
     
     # 基础检测参数
     st.subheader("🎯 检测参数")
-    confidence = st.slider("置信度阈值", 0.1, 1.0, 0.25)
-    iou = st.slider("IOU 阈值", 0.1, 1.0, 0.7)
+    confidence = st.slider("置信度阈值", 0.1, 1.0, 0.30)
+    iou = st.slider("IOU 阈值", 0.1, 1.0, 0.45)
     
     # 高级功能开关
     st.subheader("✨ 高级功能")
-    use_secondary_marking = st.checkbox("启用二次标记优化", value=False)
-    show_edges = st.checkbox("显示边缘轮廓", value=True)
-    advanced_vis = st.checkbox("高级可视化", value=True)
-    generate_report = st.checkbox("生成综合报告", value=True)
+    # show_edges = st.checkbox("显示边缘轮廓", value=False)
+    advanced_vis = st.checkbox("边缘轮廓可视化", value=False)
+    generate_report = st.checkbox("生成综合报告", value=False)
     
     advanced_features = {
-        'show_edges': show_edges,
+    #    'show_edges': show_edges,
         'advanced_vis': advanced_vis,
         'generate_report': generate_report
     }
 
-def process_single_image_complete(image_path, model, output_dir, conf, iou, advanced_features, use_secondary_marking):
+def process_single_image_complete(image_path, model, output_dir, conf, iou, advanced_features):
     """
     完整的单张图像处理流程 - 集成八个需求
     """
@@ -100,10 +101,6 @@ def process_single_image_complete(image_path, model, output_dir, conf, iou, adva
         results = model(image_path, conf=conf, iou=iou)
         result = results[0]
         
-        # 🎯 需求8: 二次标记优化
-        if use_secondary_marking:
-            result = secondary_marking(result, conf + 0.1)
-        
         # 🎯 需求4,5,7: 目标大小、面积、距离计算
         objects_info, area_stats, distance_stats = compute_object_info(result, original_img)
         
@@ -113,7 +110,7 @@ def process_single_image_complete(image_path, model, output_dir, conf, iou, adva
         # 🎯 需求3: 分割结果可视化
         basic_viz_path = draw_segmentation(
             result, original_img, output_dir, file_name, 
-            show_edges=advanced_features.get('show_edges', True)
+        #    show_edges=advanced_features.get('show_edges', True)
         )
         
         # 🎯 需求6: 边缘检测可视化 + 需求3: 高级可视化
@@ -138,7 +135,6 @@ def process_single_image_complete(image_path, model, output_dir, conf, iou, adva
             "processing_parameters": {
                 "confidence": conf,
                 "iou": iou,
-                "secondary_marking": use_secondary_marking,
                 "timestamp": datetime.now().isoformat()
             }
         }
@@ -178,7 +174,7 @@ with tab1:
         # 显示上传的图像预览
         for uploaded_file in uploaded_files:
             image = Image.open(uploaded_file)
-            st.image(image, caption=f"📷 {uploaded_file.name}", use_column_width=True)
+            st.image(image, caption=f"📷 {uploaded_file.name}", use_container_width=True)
     
     # 处理按钮
     if st.button("🚀 开始完整处理", type="primary", disabled=not uploaded_files):
@@ -205,7 +201,7 @@ with tab1:
                             # 处理单张图像
                             result_data = process_single_image_complete(
                                 temp_path, model, temp_dir, 
-                                confidence, iou, advanced_features, use_secondary_marking
+                                confidence, iou, advanced_features
                             )
                             
                             if result_data:
@@ -258,7 +254,7 @@ with tab2:
                     st.subheader("基础分割结果")
                     image_bytes = st.session_state.image_bytes[result['image']]
                     image = Image.open(io.BytesIO(image_bytes))
-                    st.image(image, use_column_width=True)
+                    st.image(image, use_container_width=True)
                     st.caption("需求3: 分割结果可视化")
                     
                     st.download_button(
@@ -274,7 +270,7 @@ with tab2:
                     st.subheader("高级可视化")
                     adv_bytes = st.session_state.advanced_bytes[result['image']]
                     adv_image = Image.open(io.BytesIO(adv_bytes))
-                    st.image(adv_image, use_column_width=True)
+                    st.image(adv_image, use_container_width=True)
                     st.caption("需求6: 边缘检测可视化")
                     
                     st.download_button(
